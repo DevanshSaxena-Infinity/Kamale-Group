@@ -130,7 +130,7 @@ if(matchMedia("(hover:hover)").matches){
  document.addEventListener("mouseout",e=>{const t=tileOf(e);if(t&&!t.contains(e.relatedTarget)){setHot(t,false);t.style.setProperty("--rx","0deg");t.style.setProperty("--ry","0deg")}})}
 document.addEventListener("focusin",e=>{const t=tileOf(e);if(t)setHot(t,true)});
 document.addEventListener("focusout",e=>{const t=tileOf(e);if(t)setHot(t,false)});
-document.addEventListener("mousemove",e=>{const T=e.target.closest?e.target:document.body,t=T.closest(".sk-tilt"),c=T.closest(".card"),h=T.closest(".hero");
+document.addEventListener("mousemove",e=>{const T=e.target.closest?e.target:document.body,t=T.closest(".sk-tilt"),c=T.closest(".card,.ch,.tab,.btn.o,nav .w"),h=T.closest(".hero");
  if(t){const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.setProperty("--rx",((.5-y)*10).toFixed(1)+"deg");t.style.setProperty("--ry",((x-.5)*12).toFixed(1)+"deg");t.style.setProperty("--gx",x*100+"%");t.style.setProperty("--gy",y*100+"%")}
  if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}
  if(h){h.style.setProperty("--hx",e.clientX+"px");h.style.setProperty("--hy",e.clientY-h.getBoundingClientRect().top+"px")}},{passive:true});
@@ -139,7 +139,6 @@ function watch(root=document){if(wio)root.querySelectorAll(".tile[class*=sk-]").
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add("in");rio.unobserve(el);el.addEventListener("transitionend",()=>{el.style.transitionDelay=""},{once:true})}}),{threshold:.12});
 function reveal(root=document){root.querySelectorAll(".card,.tile,.vals div,.steps li,.pill div,.flow li,.why div,.ch,h2,.quote,.quote2,.fp,.st-img").forEach((el,i)=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add("rv");el.style.transitionDelay=(i%6)*70+"ms";rio.observe(el)})}
 reveal();watch();
-const pb=$("#pb");addEventListener("scroll",()=>{const h=document.documentElement;pb.style.transform=`scaleX(${scrollY/Math.max(1,h.scrollHeight-innerHeight)})`},{passive:true});
 
 /* hamburger menu */
 const hb=$("#hb"),dr=$("#drawer"),sc=$("#scrim");
@@ -148,3 +147,22 @@ hb.onclick=()=>menu(hb.getAttribute("aria-expanded")!=="true");sc.onclick=()=>me
 dr.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 addEventListener("resize",()=>{if(innerWidth>900)menu(false)});
+
+/* avatar: follows the pointer, talks near WhatsApp, grows with scroll. Glass page transitions. */
+const me=$("#me"),navw=$("nav .w"),veil=$("#veil"),reduceM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function onScroll(){const h=document.documentElement,p=Math.min(1,Math.max(0,scrollY/Math.max(1,h.scrollHeight-innerHeight)));
+ me.style.setProperty("--sx",(.92+p*.16).toFixed(3));me.style.setProperty("--sy",(.84+p*.38).toFixed(3));navw.classList.toggle("sm",scrollY>40)}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+document.addEventListener("pointermove",e=>{const r=me.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.2,c=(v,m)=>Math.max(-1,Math.min(1,v/m));
+ me.style.setProperty("--ry",(c(e.clientX-cx,320)*20).toFixed(1)+"deg");me.style.setProperty("--rx",(-c(e.clientY-cy,320)*14).toFixed(1)+"deg");
+ me.classList.toggle("hov",!!(e.target.closest&&e.target.closest(".wa,.me")))},{passive:true});
+if(!reduceM){setTimeout(()=>me.classList.add("talk"),2500);setTimeout(()=>me.classList.remove("talk"),7000);
+ setInterval(()=>{me.classList.add("talk");setTimeout(()=>me.classList.remove("talk"),4200)},18000)}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");
+ if(reduceM||!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target||a.hasAttribute("download"))return;
+ const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||!/\.html?$|\/$/.test(u.pathname))return;
+ e.preventDefault();const x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;
+ try{sessionStorage.setItem("vt",x+","+y)}catch(_){}
+ veil.style.setProperty("--x",x+"px");veil.style.setProperty("--y",y+"px");veil.classList.add("on");setTimeout(()=>{location.href=a.href},520)});
+addEventListener("pageshow",e=>{if(e.persisted)veil.classList.remove("on")});
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove("vt-in")));

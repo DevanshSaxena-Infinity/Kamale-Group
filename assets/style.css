@@ -231,3 +231,70 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 @media(max-width:360px){body{font-size:16px}h2{font-size:30px}.hero h1{font-size:40px}.w{padding:0 14px}.ch{padding:14px;gap:12px}.card{padding:22px}}
 @media(min-width:1600px){body{font-size:18px}.w{max-width:1360px}}
 @media(max-height:480px) and (orientation:landscape){.drawer{padding-top:64px}.hero{padding:40px 0}}
+
+/* ===== liquid glass (iOS-style), aurora background, page veil, avatar, 3D stage ===== */
+:root{--glass:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));--rim:rgba(255,255,255,.22);--spec:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.14);--skin:#b27a56}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 20%,rgba(79,209,197,.26),transparent 70%),radial-gradient(35% 30% at 85% 12%,rgba(99,102,241,.24),transparent 70%),radial-gradient(40% 35% at 72% 88%,rgba(215,176,99,.16),transparent 70%);animation:aur 24s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(4%,3%,0) rotate(6deg) scale(1.08)}}
+.band{background:rgba(17,23,41,.5)}.strip{background:rgba(17,23,41,.45);backdrop-filter:blur(14px)}.mq{background:rgba(12,18,34,.45)}
+footer{background:rgba(10,14,26,.5);backdrop-filter:blur(10px)}
+.lt{background:radial-gradient(520px 360px at 12% 15%,rgba(79,209,197,.3),transparent 70%),radial-gradient(520px 380px at 90% 78%,rgba(215,176,99,.28),transparent 70%),radial-gradient(420px 300px at 70% 8%,rgba(129,140,248,.22),transparent 70%),#f5f1e8}
+/* floating glass navigation */
+nav{background:none;border:0;backdrop-filter:none;padding:0 10px;top:calc(8px + env(safe-area-inset-top,0px));margin:8px 0 6px}
+nav .w{position:relative;overflow:hidden;max-width:1120px;height:62px;padding:0 12px 0 22px;border-radius:999px;background:linear-gradient(135deg,rgba(30,42,72,.62),rgba(14,20,38,.5));border:1px solid var(--rim);box-shadow:var(--spec),0 12px 40px rgba(0,0,0,.35);backdrop-filter:blur(22px) saturate(1.8) brightness(1.08);-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.08);transition:height .35s}
+nav .w.sm{height:54px}
+.drawer{background:linear-gradient(160deg,rgba(28,40,70,.84),rgba(12,18,34,.8));backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);border-left:1px solid var(--rim);box-shadow:var(--spec)}
+/* glass surfaces */
+.card,.ch,.tab,.btn.o,.hb{background:var(--glass);border:1px solid var(--rim);box-shadow:var(--spec);backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7)}
+.btn.f{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 26px rgba(79,209,197,.28)}
+.card::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,0),rgba(255,255,255,.2),transparent 60%)}
+.ch,.tab,nav .w{position:relative;overflow:hidden}
+.ch::before,.tab::before,.btn.o::before,nav .w::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(170px circle at var(--mx,50%) var(--my,0),rgba(255,255,255,.24),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.ch:hover::before,.tab:hover::before,.btn.o:hover::before,nav .w:hover::before{opacity:1}
+.btn:active,.tab:active,.ch:active,.hb:active{transform:scale(.96)}
+.lt .card{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.5));border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 12px 34px rgba(18,22,36,.09)}
+.lt .ch,.lt .tab,.lt .btn.o{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(18,22,36,.07)}
+.lt .card::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,0),rgba(14,124,116,.12),transparent 60%)}
+.lt form input,.lt form select,.lt form textarea{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.95)}
+.lbb{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.wa{background:linear-gradient(135deg,rgba(94,230,216,.9),rgba(79,209,197,.6));border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--spec),0 8px 28px rgba(0,0,0,.45);transition:transform .25s}
+.wa:hover{transform:scale(1.08)}.wa svg{stroke:#05211e}
+/* page transition: a glass ripple that sweeps the whole screen */
+.veil{position:fixed;inset:0;z-index:100;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%));background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(79,209,197,.28) 55%,rgba(99,102,241,.25));backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.veil.on{clip-path:circle(150vmax at var(--x,50%) var(--y,50%));pointer-events:auto}
+.vt-in .veil{clip-path:circle(150vmax at var(--x,50%) var(--y,50%));transition:none}
+.veil .ring{position:absolute;left:var(--x,50%);top:var(--y,50%);width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.7);box-shadow:0 0 40px rgba(79,209,197,.6),inset 0 0 30px rgba(255,255,255,.25);transform:scale(0)}
+.veil.on .ring{transform:scale(40);opacity:0;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s}
+/* avatar beside the WhatsApp button; grows taller as you scroll */
+.me{position:fixed;right:calc(84px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:24;display:block;width:88px;height:136px;transform-origin:50% 100%;transform:scale(calc(var(--sx,1)*var(--k,1)),calc(var(--sy,1)*var(--k,1)));transition:transform .25s;perspective:600px;text-decoration:none}
+.me i,.me b,.me u{position:absolute;display:block;text-decoration:none}
+.me .fig{position:absolute;inset:0;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-2px) scaleY(1.012)}}
+.me .sd{left:14px;bottom:-2px;width:60px;height:8px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}
+.me .lg{top:118px;width:10px;height:14px;background:#e9e2d0;border-radius:0 0 4px 4px}.me .lg.l{left:31px}.me .lg.r{left:47px}
+.me .lg::after{content:"";position:absolute;bottom:-3px;left:-2px;width:14px;height:6px;border-radius:5px;background:#12151f}
+.me .kt{left:21px;top:100px;width:46px;height:22px;border-radius:0 0 10px 10px;background:linear-gradient(160deg,#233f63,#0d182b)}
+.me .tr{left:22px;top:58px;width:44px;height:50px;border-radius:16px 16px 6px 6px;background:linear-gradient(160deg,#2a4a74,#101d33);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.me .tr::before{content:"";position:absolute;left:50%;top:0;width:14px;height:14px;margin-left:-7px;background:#f1e7d0;border-radius:0 0 8px 8px}
+.me .tr b{left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#d7b063}.me .tr b:nth-child(1){top:20px}.me .tr b:nth-child(2){top:29px}.me .tr b:nth-child(3){top:38px}
+.me .nk{left:36px;top:50px;width:16px;height:10px;background:var(--skin);border-radius:0 0 8px 8px}
+.me .ar{top:62px;width:10px;height:34px;border-radius:6px;background:linear-gradient(#2a4a74,#101d33);transform-origin:50% 5px}
+.me .ar u{left:-1px;bottom:-5px;width:12px;height:12px;border-radius:50%;background:var(--skin)}
+.me .a1{left:15px;transform:rotate(7deg)}
+.me .a2{left:63px;transform:rotate(-95deg);animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-92deg)}50%{transform:rotate(-116deg)}}
+@keyframes point{from{transform:rotate(-80deg)}to{transform:rotate(-96deg)}}
+.me.talk .a2,.me.hov .a2{animation:point .5s ease-in-out infinite alternate}
+.me .hd{left:17px;top:0;width:54px;height:54px;border-radius:50%;overflow:hidden;transform-origin:50% 100%;transform:perspective(300px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .15s;box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.4)}
+.me .hd img{width:100%;height:100%;display:block}
+.me .hd::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.34),transparent 42%)}
+.me .say{right:6px;bottom:100%;margin-bottom:8px;padding:8px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(30,42,72,.72),rgba(14,20,38,.62));color:#eef1f8;font:600 13px/1.2 var(--b);white-space:nowrap;opacity:0;transform:translateY(6px) scale(.9);transform-origin:90% 100%;transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.3);pointer-events:none}
+.me.talk .say,.me.hov .say{opacity:1;transform:none}
+/* 3D skills model in the home hero */
+.hero::before{opacity:.35}
+.stage3d{position:absolute;top:0;right:0;bottom:0;width:min(50%,640px);z-index:1}
+.stage3d canvas{width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;padding:6px 13px;border-radius:99px;font:600 13px var(--b);color:#eef1f8;background:linear-gradient(135deg,rgba(30,42,72,.75),rgba(14,20,38,.65));border:1px solid var(--rim);backdrop-filter:blur(12px);opacity:0;transition:opacity .2s;transform:translate(-50%,-150%);white-space:nowrap}
+@media(max-width:900px){.stage3d{position:relative;width:100%;height:320px;margin-top:8px}}
+@media(max-width:560px){.card,.ch,.tab,.btn.o,.hb{backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5)}.me{--k:.8;right:calc(76px + env(safe-area-inset-right,0px))}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav .w,.drawer,.veil{background:rgba(14,20,36,.94)}.card,.ch,.tab,.hb{background:var(--panel)}}
