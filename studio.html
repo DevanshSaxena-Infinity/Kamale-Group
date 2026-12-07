@@ -2,68 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Writing and Creative Studio | Kamale Group</title>
 <meta name="description" content="Content writing, lyrics writing, ghostwriting, novel and story writing, ideation, conceptualisation and brainstorming.">
 <meta property="og:title" content="Writing and Creative Studio | Kamale Group">
 <meta property="og:description" content="Content writing, lyrics writing, ghostwriting, novel and story writing, ideation, conceptualisation and brainstorming.">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#06070b">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <script>(function(){try{var ok=window.CSS&&CSS.supports&&CSS.supports("display","grid")&&window.IntersectionObserver&&window.fetch&&window.Promise;if(!ok&&location.search.indexOf("lite=0")<0)location.replace("lite.html")}catch(e){location.replace("lite.html")}})();</script>
-<script>try{var v=sessionStorage.getItem("vt");if(v){sessionStorage.removeItem("vt");var p=v.split(","),s=document.documentElement;s.style.setProperty("--x",p[0]+"px");s.style.setProperty("--y",p[1]+"px");s.className+=" vt-in";setTimeout(function(){s.className=s.className.replace(" vt-in","")},2500)}}catch(e){}</script>
 <noscript><meta http-equiv="refresh" content="0;url=lite.html"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  }
+}
+</script>
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
-<div class="veil" id="veil"><i class="ring"></i></div>
-<nav><div class="w">
-  <a class="brand" href="index.html" aria-label="Kamale Group home"><img src="assets/logo-k.png" alt=""><span><b>KAMALE</b><small>GROUP</small></span></a>
-  <ul><li><a href="services.html">Services</a></li><li><a href="studio.html" aria-current="page">Writing Studio</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li></ul>
-  <a class="btn f" href="contact.html">Contact</a>
-  <button class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
-</div></nav>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Menu"><a href="index.html">Home<small>Start here</small></a><a href="services.html">Services<small>Creative, digital, guidance, financial</small></a><a href="studio.html" aria-current="page">Writing Studio<small>Words, stories and ideas</small></a><a href="work.html">Our Work<small>Videos, designs and projects</small></a><a href="about.html">About<small>Our story and values</small></a><a href="contact.html">Contact<small>WhatsApp, call, Instagram, email</small></a><a class="btn f" data-wa href="#" style="margin-top:22px;justify-content:center">WhatsApp us</a></aside>
+<a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+<div class="pb" id="pb" aria-hidden="true"></div>
 
-<section class="sec studio" id="studio"><div class="w">
-  <div class="st-hero">
-    <div>
-      <p class="pres">Kamale Group presents</p>
-      <h2>Kamale Writing and Creative Studio</h2>
-      <p class="tag2">Words. Stories. Ideas. Possibilities.</p>
-      <p class="sub">From a simple thought to a complete creative work. Writing, storytelling, ideation and concept development.</p>
-      <div class="cta" style="margin-top:28px"><a class="btn f" data-wa href="#">Start a writing project</a><a class="btn o" href="contact.html">Tell us your idea</a></div>
+<header>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="w">
+      <a class="brand" href="index.html" aria-label="Kamale Group home">
+        <img src="assets/logo-k.png" alt="" width="36" height="43">
+        <span><b>KAMALE</b><small>GROUP</small></span>
+      </a>
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="studio.html" aria-current="page">Writing Studio</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a class="btn f nav-cta" href="contact.html">Contact</a>
+      <button class="hb" id="hb" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
     </div>
-    <img class="st-img" src="assets/studio.webp" alt="Kamale Writing and Creative Studio poster">
+  </nav>
+</header>
+
+<dialog class="drawer-dialog" id="drawer" closedby="any" aria-label="Site navigation">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span class="brand"><img src="assets/logo-k.png" alt="" width="30" height="36"><span><b>KAMALE</b><small>GROUP</small></span></span>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close navigation menu" autofocus>×</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Mobile">
+      <a href="index.html">Home<small>Start here</small></a>
+      <a href="services.html">Services<small>Creative, digital, guidance, financial</small></a>
+      <a href="studio.html" aria-current="page">Writing Studio<small>Words, stories and ideas</small></a>
+      <a href="work.html">Our Work<small>Videos, designs and projects</small></a>
+      <a href="about.html">About<small>Our story and values</small></a>
+      <a href="contact.html">Contact<small>WhatsApp, call, Instagram, email</small></a>
+    </nav>
+    <a class="btn f" data-wa href="#" style="margin-block-start:20px">WhatsApp us</a>
   </div>
-  <h3 class="cat">Writing and storytelling</h3>
-  <div class="grid g4" id="st1" style="margin-top:20px"></div>
-  <h3 class="cat">Ideas and concepts</h3>
-  <div class="grid" id="st2" style="margin-top:20px"></div>
-  <div class="show"><h3>Studio posters</h3><div class="tiles posters p34" id="sposters" style="margin-top:22px"></div></div>
-  <p class="quote2">Have an idea? Let’s put it into words.</p>
-  <p class="sub">Whether it’s a few lines, a complete story or a creative project, let’s discuss your vision.</p>
-</div></section>
+</dialog>
 
-<footer><div class="w">
-  <div><a class="brand" href="index.html"><img src="assets/logo-k.png" alt=""><span><b>KAMALE</b><small>GROUP</small></span></a><p>Built with curiosity. Guided by honesty. Growing through trust.</p></div>
-  <div class="fl"><a href="index.html">Home</a><a href="services.html">Services</a><a href="studio.html">Writing Studio</a><a href="work.html">Our Work</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="lite.html">Lite version</a></div>
-  <div>© 2026 Kamale Group. One Group. Many Possibilities.</div>
-</div></footer>
+<main id="main-content" tabindex="-1">
+  <section class="sec studio" id="studio" data-s3d="01 · Writing Studio">
+    <div class="w">
+      <div class="st-hero">
+        <div>
+          <p class="pres">Kamale Group presents</p>
+          <h1>Kamale Writing and Creative Studio</h1>
+          <p class="tag2">Words. Stories. Ideas. Possibilities.</p>
+          <p class="sub">From a simple thought to a complete creative work. Writing, storytelling, ideation and concept development.</p>
+          <div class="cta" style="margin-block-start:28px">
+            <a class="btn f" data-wa href="#">Start a writing project</a>
+            <a class="btn o" href="contact.html?service=Writing+and+Creative+Studio">Tell us your idea</a>
+          </div>
+        </div>
+        <img class="st-img" src="assets/studio.webp" alt="Kamale Writing and Creative Studio poster" width="1024" height="1280" fetchpriority="high">
+      </div>
 
-<a class="me" id="me" data-wa href="#" aria-hidden="true" tabindex="-1"><span class="say">Chat with us on WhatsApp</span><i class="fig"><i class="sd"></i><i class="lg l"></i><i class="lg r"></i><i class="kt"></i><i class="tr"><b></b><b></b><b></b></i><i class="ar a1"><u></u></i><i class="ar a2"><u></u></i><i class="nk"></i><i class="hd"><img src="assets/me-head.png" alt=""></i></i></a>
-<a class="wa" data-wa href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 .7c-.8-.4-1.600-1.200-2-2l.7-1-1-2z"/></svg></a>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Preview">
-  <div class="lbb"><button id="pv">Prev</button><button id="nx">Next</button><span id="lt"></span><a id="lo" target="_blank" rel="noopener" hidden>Open in Drive</a><button id="lc">Close</button></div>
+      <h2 class="cat" data-s3d="02 · Writing & Storytelling">Writing and storytelling</h2>
+      <div class="grid g4" id="st1"></div>
+
+      <h2 class="cat" data-s3d="03 · Ideas & Concepts">Ideas and concepts</h2>
+      <div class="grid" id="st2"></div>
+
+      <div class="show" data-s3d="04 · Studio Posters">
+        <h3>Studio posters</h3>
+        <p class="sub" style="margin-block-start:6px">Hover or scroll to open each volume, and select any edition to preview in full.</p>
+        <div class="tiles posters p34" id="sposters" style="margin-block-start:24px"></div>
+      </div>
+
+      <p class="quote2">Have an idea? Let’s put it into words.</p>
+      <p class="sub">Whether it’s a few lines, a complete story or a creative project, let’s discuss your vision.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo-k.png" alt="" width="36" height="43"><span><b>KAMALE</b><small>GROUP</small></span></a>
+      <p>Built with curiosity. Guided by honesty. Growing through trust.</p>
+    </div>
+    <div class="fl">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="studio.html">Writing Studio</a>
+      <a href="work.html">Our Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="lite.html">Lite version</a>
+    </div>
+    <div>© 2026 Kamale Group. One Group. Many Possibilities.</div>
+  </div>
+</footer>
+
+<aside class="scroll3d" id="scroll3d" role="slider" tabindex="0" data-cursor="drag" aria-label="3D page scroll navigator" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <canvas aria-hidden="true"></canvas>
+  <span class="s3d-tip" id="s3d-tip" aria-hidden="true">0%</span>
+</aside>
+
+<a class="wa" data-wa href="#" data-cursor="chat" aria-label="Chat with Kamale Group on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 .7c-.8-.4-1.6-1.2-2-2l.7-1-1-2z"/></svg>
+</a>
+
+<dialog class="lb" id="lb" closedby="any" aria-labelledby="lt">
+  <div class="lbb">
+    <button type="button" id="pv" aria-label="Previous item">Prev</button>
+    <button type="button" id="nx" aria-label="Next item">Next</button>
+    <span id="lt"></span>
+    <span class="lb-count" id="lc-count"></span>
+    <a id="lo" target="_blank" rel="noopener" hidden>Open in Drive</a>
+    <button type="button" id="lc" autofocus>Close</button>
+  </div>
   <div class="stage" id="stage"></div>
   <div class="cap" id="cp"></div>
-</div>
+</dialog>
 
 <script src="config.js"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
+<script type="module" src="assets/scroll3d.js?v=5"></script>
 </body>
 </html>
